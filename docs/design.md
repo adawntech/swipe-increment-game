@@ -28,6 +28,7 @@
 | 茎を蛇行させ、先端に今の高さを表示する                   | [ADR-0015](adr/0015-stem-meander-and-tip-label.md)    |
 | クリーンアーキテクチャの 4 つの層でディレクトリを分ける  | [ADR-0016](adr/0016-clean-architecture-layers.md)     |
 | PR の変更行数を最大 200 行にし、CI で確かめる            | [ADR-0017](adr/0017-small-pull-requests.md)           |
+| PR は merge commit でマージする                          | [ADR-0018](adr/0018-merge-commit.md)                  |
 
 ## 2. 技術構成
 
@@ -484,7 +485,7 @@ function isUpSwipe(start: PointerSample, end: PointerSample, thresholds?: SwipeT
 
 ## 9. 保存（persistence）
 
-- localStorage のキー：`swipe-idle-game/save`
+- localStorage のキー：`swipe-increment-game/save`
 - 保存の形式：`GameState` を JSON にした文字列。`version` を含める
 - 保存のタイミング：10 秒ごと、アイテム購入時、ミッション報酬の受け取り時、ページを隠したとき（`visibilitychange` で hidden になったとき）、ページを離れるとき（`pagehide`）
 - 読み込み：起動時に読み、`version` が古ければ移行関数で今の形式に直す。JSON として読めない・必要な値が欠けているときは初期状態で始め、エラーで止まらない（REQ-SAVE-LOCAL）
@@ -520,13 +521,13 @@ function isUpSwipe(start: PointerSample, end: PointerSample, thresholds?: SwipeT
 - **GitHub Flow**：main は常に公開できる状態に保つ。作業は必ずブランチで行い、PR を通して main に入れる
   - ブランチ名：`<種類>/<タスクID>-<内容>`（例：`feat/t-input-detector`、`fix/t-scene-crit-effect`）
   - **PR は小さく保つ**（ADR-0017）。自動で生成されるファイルを除いて、1 つの PR で変更してよいのは最大 200 行、理想は 100 行以内。1 つのタスクが収まらないときは、テストと実装がそろって CI が通る単位で複数の PR に分ける。数え方と分け方は development.md 5 章
-  - マージは squash merge（PR の中のコミットを 1 つにまとめて main に入れる方法）。マージ後はブランチを自動で削除する
-- **コミットメッセージと PR のタイトル**は Conventional Commits の英語で書く。squash merge では PR のタイトルが main のコミットメッセージになるので、PR のタイトルも同じ形式にする
+  - マージは merge commit だけを許可する（PR の中のコミットをそのまま残し、マージコミットで main に入れる方法。ADR-0018）。マージコミットの件名は PR のタイトル、本文は PR の説明にする（GitHub の設定「Default commit message」を Pull request title and description にする）。マージ後はブランチを自動で削除する
+- **コミットメッセージと PR のタイトル**は Conventional Commits の英語で書く。merge commit では PR の中の 1 つ 1 つのコミットも main の履歴に残り、マージコミットの件名には PR のタイトルが入るので、どちらも同じ形式にする
 - **main のルールセット**（GitHub のブランチ保護の設定）：
   - PR を通さない main への push を禁止する
   - CI（11.2）のジョブ `ci`・`dependency-review`・`pr-size` が成功しないとマージできないようにする
   - 強制 push と main の削除を禁止する
-  - 直線的な履歴（マージコミットを作らない）を必須にする
+  - 「直線的な履歴を必須にする（Require linear history）」は有効にしない（マージコミットを作れなくなるため）
   - 1 人開発なので「承認者の数」は必須にしない（自分の PR は自分で承認できないため）
 - **PR テンプレート**（`.github/pull_request_template.md`）の欄：
   - 概要（何を・なぜ変えたか）
@@ -614,7 +615,7 @@ Cloudflare のダッシュボードで GitHub リポジトリを Workers につ�
 ```jsonc
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "swipe-idle-game",
+  "name": "swipe-increment-game",
   "compatibility_date": "<作成した日の日付>",
   "assets": { "directory": "./dist" },
   "workers_dev": true,

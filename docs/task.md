@@ -15,7 +15,7 @@
 - `<種類>/<タスクID>-<内容>` のブランチを切る（例：`feat/t-input-detector`）
 - テスト → 実装 → コミットを繰り返す
 - PR を出す（PR テンプレートの「関連するタスク・要件 ID・確認したこと」と、開発の進め方のチェック欄を埋める）
-- CI（`ci`・`dependency-review`・`pr-size`）が緑になり、PR に貼られたプレビュー URL で実機確認ができたら squash merge する
+- CI（`ci`・`dependency-review`・`pr-size`）が緑になり、PR に貼られたプレビュー URL で実機確認ができたら merge commit でマージする
 
 **PR の大きさ：** 1 つの PR の変更行数は、自動で生成されるファイルを除いて最大 200 行（理想は 100 行以内）。テストのコードも数える。各タスクの手順は「1 つの PR に収まる場合」の流れで書いてある。収まらないタスクは、テストと実装がそろって CI が通る単位で複数の PR に分け、手順の最後の「コミットし、PR を出してマージする」をそれぞれの PR で行う。分け方の例は、大きくなりやすいタスクに「PR の分け方（例）」として書いてある。
 
@@ -208,8 +208,8 @@ describe("層の依存の向き", () => {
 - [ ] **ここまでを main に直接 push する**（コミット例：`chore: プロジェクトの土台を作成`）。Actions の CI が緑になることを確認する
 
 - [ ] **残りの GitHub の設定を有効にする**：
-  - main のルールセット：PR 必須、CI のジョブ `ci` と `pr-size` の成功が必須、強制 push と削除の禁止、直線的な履歴を必須
-  - マージ方法は squash merge だけを許可し、マージ後にブランチを自動で削除する
+  - main のルールセット：PR 必須、CI のジョブ `ci` と `pr-size` の成功が必須、強制 push と削除の禁止（「直線的な履歴を必須」は有効にしない。ADR-0018）
+  - マージ方法は merge commit だけを許可し、マージコミットの件名・本文を PR のタイトル・説明にする。マージ後にブランチを自動で削除する
   - CodeQL の既定の設定（default setup）。コードが push されてから有効にする
 
 - [ ] **Cloudflare Workers Builds をつなぐ**：Cloudflare のダッシュボードで Worker を作ってこのリポジトリをつなぎ、design.md 11.3 の表のとおりに設定する。Cloudflare アカウントの 2 段階認証も有効にする。main のビルドが成功し、`*.workers.dev` の URL でページが開き、レスポンスに `_headers` のヘッダーが付いていることを開発者ツールで確認する
@@ -219,7 +219,7 @@ describe("層の依存の向き", () => {
   - CI（`ci`・`dependency-review`・`pr-size`）が走り、成功するまでマージボタンが押せない
   - 試しに 200 行を超える変更を含めると `pr-size` が失敗することを確かめ、その変更は取り除く
   - PR にプレビュー URL のコメントが付き、スマホで開ける
-  - squash merge で main に入り、本番が更新される
+  - merge commit で main に入り、本番が更新される
 
 - [ ] **マージする**（コミット例：`chore: 依存パッケージの自動更新と依存関係のレビューを追加`）
 
@@ -698,7 +698,7 @@ describe("worldScale", () => {
 
 - Consumes：T-formulas（`GameState`・`SAVE_VERSION`・`createInitialState`・`ITEM_IDS`）、T-missions（`fillMissions`）
 - Produces（`src/adapters/persistence/save.ts`）：
-  - `const SAVE_KEY = "swipe-idle-game/save"`
+  - `const SAVE_KEY = "swipe-increment-game/save"`
   - `function serialize(state: Readonly<GameState>, nowMs: number): string`（`{ ...state, savedAt: nowMs }` の JSON）
   - `function deserialize(savedText: string | null, rng: Rng): GameState`
   - `function saveToStorage(storage: Pick<Storage, "setItem">, state: Readonly<GameState>, nowMs: number): boolean`（保存できたら true。例外は外に出さず false を返す。警告の表示は呼び出し側のドライバー層で行う）

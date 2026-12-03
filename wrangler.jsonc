@@ -1,7 +1,7 @@
 {
   // Worker のコードはなく、ビルド結果の静的ファイルだけを配る（design.md 11.3）
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "swipe-idle-game",
+  "name": "swipe-increment-game",
   "compatibility_date": "2026-12-03",
   "assets": { "directory": "./dist" },
   "workers_dev": true,
