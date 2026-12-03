@@ -1,0 +1,21 @@
+# 依存パッケージとビルド結果
+node_modules
+dist
+dist-ssr
+.wrangler
+
+# 秘密情報（design.md 12.3）
+.env*
+.dev.vars*
+
+# ログ
+*.log
+
+# エディタ・OS
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+
+# AI エージェントの作業用ファイル
+.superpowers/
