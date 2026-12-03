@@ -29,3 +29,4 @@
 | [ADR-0015](0015-stem-meander-and-tip-label.md)    | 茎を蛇行させ、先端に今の高さを表示する                                       | 承認 |
 | [ADR-0016](0016-clean-architecture-layers.md)     | クリーンアーキテクチャの 4 つの層でディレクトリを分ける                      | 承認 |
 | [ADR-0017](0017-small-pull-requests.md)           | PR の変更行数を最大 200 行にし、CI で確かめる                                | 承認 |
+| [ADR-0018](0018-merge-commit.md)                  | PR は merge commit でマージする                                              | 承認 |
