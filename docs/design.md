@@ -485,7 +485,7 @@ function isUpSwipe(start: PointerSample, end: PointerSample, thresholds?: SwipeT
 
 ## 9. 保存（persistence）
 
-- localStorage のキー：`swipe-idle-game/save`
+- localStorage のキー：`swipe-increment-game/save`
 - 保存の形式：`GameState` を JSON にした文字列。`version` を含める
 - 保存のタイミング：10 秒ごと、アイテム購入時、ミッション報酬の受け取り時、ページを隠したとき（`visibilitychange` で hidden になったとき）、ページを離れるとき（`pagehide`）
 - 読み込み：起動時に読み、`version` が古ければ移行関数で今の形式に直す。JSON として読めない・必要な値が欠けているときは初期状態で始め、エラーで止まらない（REQ-SAVE-LOCAL）
@@ -615,7 +615,7 @@ Cloudflare のダッシュボードで GitHub リポジトリを Workers につ�
 ```jsonc
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "swipe-idle-game",
+  "name": "swipe-increment-game",
   "compatibility_date": "<作成した日の日付>",
   "assets": { "directory": "./dist" },
   "workers_dev": true,

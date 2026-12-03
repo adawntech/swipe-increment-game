@@ -698,7 +698,7 @@ describe("worldScale", () => {
 
 - Consumes：T-formulas（`GameState`・`SAVE_VERSION`・`createInitialState`・`ITEM_IDS`）、T-missions（`fillMissions`）
 - Produces（`src/adapters/persistence/save.ts`）：
-  - `const SAVE_KEY = "swipe-idle-game/save"`
+  - `const SAVE_KEY = "swipe-increment-game/save"`
   - `function serialize(state: Readonly<GameState>, nowMs: number): string`（`{ ...state, savedAt: nowMs }` の JSON）
   - `function deserialize(savedText: string | null, rng: Rng): GameState`
   - `function saveToStorage(storage: Pick<Storage, "setItem">, state: Readonly<GameState>, nowMs: number): boolean`（保存できたら true。例外は外に出さず false を返す。警告の表示は呼び出し側のドライバー層で行う）
