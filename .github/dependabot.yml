@@ -1,0 +1,20 @@
+# 依存パッケージと GitHub Actions の自動更新（design.md 12.1）
+version: 2
+updates:
+  - package-ecosystem: npm # pnpm のプロジェクトも npm として扱われる
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 3 # 公開から 3 日たっていない版への更新 PR は作らない
+    groups:
+      development-dependencies:
+        dependency-type: development
+      production-dependencies:
+        dependency-type: production
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 3
