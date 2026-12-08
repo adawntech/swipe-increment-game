@@ -30,3 +30,5 @@
 | [ADR-0016](0016-clean-architecture-layers.md)     | クリーンアーキテクチャの 4 つの層でディレクトリを分ける                      | 承認 |
 | [ADR-0017](0017-small-pull-requests.md)           | PR の変更行数を最大 200 行にし、CI で確かめる                                | 承認 |
 | [ADR-0018](0018-merge-commit.md)                  | PR は merge commit でマージする                                              | 承認 |
+| [ADR-0019](0019-one-pull-request-per-request.md)  | AI エージェントは 1 回の依頼で PR を 1 つだけ出す                            | 承認 |
+| [ADR-0020](0020-no-agent-signature.md)            | コミットと PR に AI エージェントの署名を付けない                             | 承認 |
