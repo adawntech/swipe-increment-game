@@ -29,6 +29,8 @@
 | クリーンアーキテクチャの 4 つの層でディレクトリを分ける  | [ADR-0016](adr/0016-clean-architecture-layers.md)     |
 | PR の変更行数を最大 200 行にし、CI で確かめる            | [ADR-0017](adr/0017-small-pull-requests.md)           |
 | PR は merge commit でマージする                          | [ADR-0018](adr/0018-merge-commit.md)                  |
+| AI エージェントは 1 回の依頼で PR を 1 つだけ出す        | [ADR-0019](adr/0019-one-pull-request-per-request.md)  |
+| コミットと PR に AI エージェントの署名を付けない         | [ADR-0020](adr/0020-no-agent-signature.md)            |
 
 ## 2. 技術構成
 
@@ -534,7 +536,7 @@ function isUpSwipe(start: PointerSample, end: PointerSample, thresholds?: SwipeT
   - 関連するタスク（例：T-input）と要件 ID（例：REQ-INPUT-SWIPE）
   - 確認したこと（テスト、プレビュー URL での実機確認の結果）
   - スクリーンショットや動画（見た目が変わるとき）
-  - 開発の進め方のチェック欄（development.md 5.3 の項目。変更行数を含む）
+  - 開発の進め方のチェック欄（development.md 5.4 の項目。変更行数を含む）
 - Issue を作らない代わりに、PR テンプレートのタスク・要件 ID の欄で task.md・spec.md とのつながりを追えるようにする
 
 ### 11.2 CI（GitHub Actions）
