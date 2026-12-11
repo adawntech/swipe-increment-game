@@ -20,4 +20,19 @@ export const BALANCE = {
       critPower: 50,
     },
   },
+  // ミッションの目標値と報酬（design.md 5.3）。serial は 1 増やす前の missionSerial
+  mission: {
+    /** 目標値を growthRate 倍にする間隔（serial いくつごとか） */
+    serialsPerStep: 3,
+    totalHeight: { baseTarget: 50, growthRate: 1.5, rewardPerTarget: 0.5 },
+    watchTime: {
+      baseMinutes: 3,
+      minutesPerSerial: 1,
+      maxMinutes: 30,
+      rewardSeconds: 60,
+      rewardBase: 20,
+    },
+    swipeCount: { baseTarget: 30, growthRate: 1.2, rewardPerTarget: 2, rewardSeconds: 10 },
+    sprinklerCount: { rewardPerPrice: 0.5 },
+  },
 } as const;
