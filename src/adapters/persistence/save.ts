@@ -10,6 +10,33 @@ import {
   type Mission,
 } from "../../domain/state.ts";
 
+export const SAVE_KEY = "swipe-increment-game/save";
+
+/** 保存できたら true。容量不足などの例外は外に出さず false を返す（警告はドライバー層が出す） */
+export function saveToStorage(
+  storage: Pick<Storage, "setItem">,
+  state: Readonly<GameState>,
+  nowMs: number,
+): boolean {
+  try {
+    storage.setItem(SAVE_KEY, serialize(state, nowMs));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** 読み出せないとき（ストレージが使えない設定など）は、保存がないものとして扱う */
+export function loadFromStorage(storage: Pick<Storage, "getItem">, rng: Rng): GameState {
+  let savedText: string | null = null;
+  try {
+    savedText = storage.getItem(SAVE_KEY);
+  } catch {
+    // 保存がないときと同じく初期状態から始める
+  }
+  return deserialize(savedText, rng);
+}
+
 export function serialize(state: Readonly<GameState>, nowMs: number): string {
   return JSON.stringify({ ...state, savedAt: nowMs });
 }
