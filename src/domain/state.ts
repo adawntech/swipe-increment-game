@@ -1,5 +1,7 @@
 // ゲームの状態の型と初期値（design.md 4 章）
 import { BALANCE } from "./balance.ts";
+import { fillMissions } from "./missions.ts";
+import { defaultRng, type Rng } from "./random.ts";
 
 export const ITEM_IDS = [
   "swipeFertilizer",
@@ -38,7 +40,7 @@ export interface GameState {
     /** 画面を開いて表示していた累計秒数 */
     totalWatchSeconds: number;
   };
-  /** 常に 3 件（T-missions で補充する） */
+  /** 常に 3 件（受け取ると同じ枠に補充する） */
   missions: Mission[];
   /** 何個目のミッションか（目標値の拡大に使う） */
   missionSerial: number;
@@ -48,8 +50,9 @@ export interface GameState {
 
 export const SAVE_VERSION = 1;
 
-export function createInitialState(): GameState {
-  return {
+/** ミッションの種類は rng で選ぶ */
+export function createInitialState(rng: Rng = defaultRng): GameState {
+  const state: GameState = {
     version: SAVE_VERSION,
     height: 0,
     coins: 0,
@@ -65,4 +68,6 @@ export function createInitialState(): GameState {
     missionSerial: 0,
     sprinklerRemainingSec: BALANCE.sprinkler.intervalSec,
   };
+  fillMissions(state, rng);
+  return state;
 }

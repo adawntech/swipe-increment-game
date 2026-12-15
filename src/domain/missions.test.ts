@@ -1,10 +1,20 @@
 import { describe, it, expect } from "vite-plus/test";
-import { generateMission, missionProgress, updateMissionCompletion } from "./missions.ts";
+import {
+  fillMissions,
+  generateMission,
+  missionProgress,
+  updateMissionCompletion,
+} from "./missions.ts";
 import { fixedRng } from "./random.ts";
 import { createInitialState } from "./state.ts";
 import { forceProgress } from "./testHelpers.ts";
 
 describe("missions", () => {
+  it("初期状態でミッションが 3 件あり、種類が重ならない", () => {
+    const s = createInitialState(fixedRng(0));
+    expect(s.missions).toHaveLength(3);
+    expect(new Set(s.missions.map((m) => m.kind)).size).toBe(3);
+  });
   it("最初のミッションは n = 0 で作られ、id は m0", () => {
     const s = createInitialState();
     s.missions = [];
@@ -55,5 +65,14 @@ describe("missions", () => {
     s.missionSerial = 100;
     const m = generateMission(s, ["totalHeight", "swipeCount", "sprinklerCount"], fixedRng(0));
     expect(m.target).toBe(30 * 60);
+  });
+  it("fillMissions は空いた枠だけを、残りの種類で埋める", () => {
+    const s = createInitialState(fixedRng(0));
+    const kept = s.missions[1];
+    s.missions = [kept];
+    fillMissions(s, fixedRng(0.99));
+    expect(s.missions).toHaveLength(3);
+    expect(s.missions[0]).toBe(kept);
+    expect(new Set(s.missions.map((m) => m.kind)).size).toBe(3);
   });
 });

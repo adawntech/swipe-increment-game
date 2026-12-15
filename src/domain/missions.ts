@@ -84,6 +84,14 @@ export function generateMission(state: GameState, excludedKinds: MissionKind[], 
   };
 }
 
+/** 種類が重ならないように、枠が埋まるまで足す */
+export function fillMissions(state: GameState, rng: Rng): void {
+  while (state.missions.length < tuning.slotCount) {
+    const usedKinds = state.missions.map((existing) => existing.kind);
+    state.missions.push(generateMission(state, usedKinds, rng));
+  }
+}
+
 export function missionProgress(
   state: Readonly<GameState>,
   mission: Mission,

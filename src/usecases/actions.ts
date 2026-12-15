@@ -9,6 +9,7 @@ import {
   sprinklerGrowthPerTick,
   swipeGrowth,
 } from "../domain/formulas.ts";
+import { generateMission, updateMissionCompletion } from "../domain/missions.ts";
 import type { Rng } from "../domain/random.ts";
 import type { GameState, ItemId } from "../domain/state.ts";
 
@@ -32,6 +33,7 @@ export function swipe(state: GameState, rng: Rng): SwipeResult {
   const grown = crit ? swipeGrowth(state) * critMultiplier(state) : swipeGrowth(state);
   grow(state, grown);
   state.statistics.totalSwipes += 1;
+  updateMissionCompletion(state);
   return { grown, crit };
 }
 
@@ -42,6 +44,7 @@ export function buy(state: GameState, itemId: ItemId): boolean {
   }
   state.coins -= itemPrice(itemId, state.items[itemId]);
   state.items[itemId] += 1;
+  updateMissionCompletion(state);
   return true;
 }
 
@@ -49,7 +52,24 @@ export function tick(state: GameState, dtSec: number, isVisible: boolean): TickR
   if (isVisible) {
     state.statistics.totalWatchSeconds += dtSec;
   }
-  return { autoGrown: runSprinklers(state, dtSec) };
+  const autoGrown = runSprinklers(state, dtSec);
+  updateMissionCompletion(state);
+  return { autoGrown };
+}
+
+/** 達成済みなら報酬を入れ、同じ枠に別の種類の新しいミッションを入れる。受け取った額を返す（受け取れなければ 0） */
+export function claimMission(state: GameState, missionId: string, rng: Rng): number {
+  const slot = state.missions.findIndex((mission) => mission.id === missionId);
+  const claimed = state.missions[slot];
+  if (!claimed?.completed) {
+    return 0;
+  }
+  state.coins += claimed.reward;
+  const otherKinds = state.missions
+    .filter((mission) => mission !== claimed)
+    .map((mission) => mission.kind);
+  state.missions[slot] = generateMission(state, otherKinds, rng);
+  return claimed.reward;
 }
 
 /** 残り秒から dt を引き、0 以下になるたびに 1 回分伸ばして間隔を足す。伸びた量を返す */

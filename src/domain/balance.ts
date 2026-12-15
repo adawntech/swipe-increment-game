@@ -22,6 +22,7 @@ export const BALANCE = {
   },
   // ミッションの目標値と報酬（design.md 5.3）。serial は 1 増やす前の missionSerial
   mission: {
+    slotCount: 3,
     /** 目標値を growthRate 倍にする間隔（serial いくつごとか） */
     serialsPerStep: 3,
     totalHeight: { baseTarget: 50, growthRate: 1.5, rewardPerTarget: 0.5 },
