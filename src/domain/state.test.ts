@@ -14,10 +14,10 @@ describe("createInitialState", () => {
     for (const itemId of ITEM_IDS) expect(s.items[itemId]).toBe(0);
     expect(Object.keys(s.items)).toHaveLength(5);
   });
-  it("ミッションは空、次の自動成長まではスプリンクラーの間隔ぶん", () => {
+  it("ミッションは 3 件、次の自動成長まではスプリンクラーの間隔ぶん", () => {
     const s = createInitialState();
-    expect(s.missions).toEqual([]);
-    expect(s.missionSerial).toBe(0);
+    expect(s.missions).toHaveLength(3);
+    expect(s.missionSerial).toBe(3);
     expect(s.sprinklerRemainingSec).toBe(BALANCE.sprinkler.intervalSec);
     expect(s.version).toBe(SAVE_VERSION);
   });
