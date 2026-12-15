@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vite-plus/test";
 import { fixedRng } from "../../domain/random.ts";
 import { createInitialState } from "../../domain/state.ts";
-import { deserialize, serialize } from "./save.ts";
+import { SAVE_KEY, deserialize, loadFromStorage, saveToStorage, serialize } from "./save.ts";
 
 describe("save", () => {
   it("保存して読み込むと同じ状態に戻る", () => {
@@ -57,5 +57,39 @@ describe("save", () => {
   it("未来のバージョンは初期状態", () => {
     const raw = JSON.stringify({ ...createInitialState(fixedRng(0)), version: 999, height: 10 });
     expect(deserialize(raw, fixedRng(0)).height).toBe(0);
+  });
+});
+
+describe("storage", () => {
+  it("SAVE_KEY に保存し、同じキーから読み込む", () => {
+    const stored = new Map<string, string>();
+    const storage = {
+      setItem: (key: string, value: string) => void stored.set(key, value),
+      getItem: (key: string) => stored.get(key) ?? null,
+    };
+    const s = createInitialState(fixedRng(0));
+    s.coins = 7;
+    expect(saveToStorage(storage, s, 0)).toBe(true);
+    expect(stored.has(SAVE_KEY)).toBe(true);
+    expect(loadFromStorage(storage, fixedRng(0)).coins).toBe(7);
+  });
+  it("何も保存されていなければ初期状態", () => {
+    expect(loadFromStorage({ getItem: () => null }, fixedRng(0)).coins).toBe(0);
+  });
+  it("setItem が例外を投げても落ちず、false を返す", () => {
+    const throwing = {
+      setItem: () => {
+        throw new Error("quota");
+      },
+    };
+    expect(saveToStorage(throwing, createInitialState(), 0)).toBe(false);
+  });
+  it("getItem が例外を投げても落ちず、初期状態を返す", () => {
+    const throwing = {
+      getItem: (): string | null => {
+        throw new Error("denied");
+      },
+    };
+    expect(loadFromStorage(throwing, fixedRng(0)).height).toBe(0);
   });
 });
