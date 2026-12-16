@@ -11,7 +11,8 @@
 
 | 判断                                                     | ADR                                                   |
 | -------------------------------------------------------- | ----------------------------------------------------- |
-| 題材は「上スワイプで植物を伸ばす」                       | [ADR-0001](adr/0001-theme-growing-plant.md)           |
+| 題材は「スワイプで植物を伸ばす」                         | [ADR-0001](adr/0001-theme-growing-plant.md)           |
+| 植物を伸ばす操作は下スワイプ                             | [ADR-0021](adr/0021-down-swipe.md)                    |
 | 植物は終わりなく伸び続け、転生は発展ゴール               | [ADR-0002](adr/0002-endless-growth-prestige-later.md) |
 | 画面を閉じていた間の進行は MVP に含めない                | [ADR-0003](adr/0003-no-offline-progress-in-mvp.md)    |
 | ミッションの報酬はタップして受け取る                     | [ADR-0004](adr/0004-mission-reward-tap-to-claim.md)   |
@@ -296,21 +297,25 @@ interface PointerSample {
   timeMs: number;
 } // 画面の左端・上端からの距離（CSS ピクセル）と時刻
 
-function isUpSwipe(start: PointerSample, end: PointerSample, thresholds?: SwipeThresholds): boolean;
+function isDownSwipe(
+  start: PointerSample,
+  end: PointerSample,
+  thresholds?: SwipeThresholds,
+): boolean;
 ```
 
 スワイプとみなす条件（初期値。`adapters/presentationTuning.ts` の `PRESENTATION_TUNING.swipe` で調整）：
 
 | 条件                     | 初期値                                                | 意図                               |
 | ------------------------ | ----------------------------------------------------- | ---------------------------------- |
-| 上方向の移動距離         | 40px 以上                                             | 指が少しぶれただけのタップを除く   |
-| 角度                     | 真上から ±45° 以内（上方向の移動量 > 横方向の移動量） | 横払い・斜め下を除く               |
+| 下方向の移動距離         | 40px 以上                                             | 指が少しぶれただけのタップを除く   |
+| 角度                     | 真下から ±45° 以内（下方向の移動量 > 横方向の移動量） | 横払い・斜め上を除く               |
 | 押してから離すまでの時間 | 700ms 以内                                            | ゆっくり引きずっただけの操作を除く |
 
 ### 6.2 イベントのつなぎ方（`pointerBinding.ts`）
 
 - Canvas の `pointerdown` で開始点を記録し、`setPointerCapture` でその指（マウス）を追いかける。これで、指が Canvas の外に出てから離しても `pointerup` を受け取れる
-- `pointerup` で `isUpSwipe` を判定し、成立したらユースケースの `swipe()` を呼ぶ
+- `pointerup` で `isDownSwipe` を判定し、成立したらユースケースの `swipe()` を呼ぶ
 - `pointercancel`（OS に操作を取られたときなど）では何もせず記録を捨てる
 - PC は左ボタン（`event.button === 0`）だけを受け付ける
 - MVP では同時に 1 本の指だけを扱う（2 本目は無視）
@@ -501,7 +506,7 @@ function isUpSwipe(start: PointerSample, end: PointerSample, thresholds?: SwipeT
 | ------------------------------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | formulas / actions                          | 単体                               | 成長量・値段・急成長（乱数を差し替えて必ず起きる／起きない）・購入できる条件                                                                                             |
 | missions                                    | 単体                               | 進み具合の計算、達成で `completed` になるが報酬はまだ入らないこと、`claimMission` で報酬が入り補充されること、未達成のミッションは受け取れないこと、種類が重ならないこと |
-| swipeDetector                               | 単体                               | 上スワイプ・短すぎ・横払い・下払い・遅すぎの各ケース                                                                                                                     |
+| swipeDetector                               | 単体                               | 下スワイプ・短すぎ・横払い・上払い・遅すぎの各ケース                                                                                                                     |
 | pixelCanvas・worldScale・camera・plantShape | 単体                               | いろいろな画面サイズで、拡大倍率が整数になり、作業用キャンバスが画面を隙間なく埋めること。縮尺の変換が境目で連続すること。茎の蛇行が決まった範囲に収まること             |
 | save                                        | 単体                               | 保存して読み込むと同じ状態に戻る、壊れたデータで初期状態になる、古い version の移行                                                                                      |
 | snapshot・heightMeter・tipLabelPlacement    | 単体                               | 表示用の値（買えるか・上限か・受け取れる件数・メーターの割合・先端の表示の位置）が正しいこと                                                                             |
