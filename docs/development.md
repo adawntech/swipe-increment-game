@@ -125,7 +125,7 @@
 ### 3.1 命名：名前だけで中身と意図が分かること
 
 - 関数は「動詞＋目的語」にする（`computePixelLayout`・`createInitialState`・`claimMission`）
-- true / false を返すものは `is`・`can`・`has` で始める（`isUpSwipe`・`canBuy`）
+- true / false を返すものは `is`・`can`・`has` で始める（`isDownSwipe`・`canBuy`）
 - **単位がある数値は、名前の最後に単位を付ける**（`dtSec`・`intervalMs`・`minDistancePx`・`tipWorldDots`）。単位の印（`Sec`・`Ms`・`Px`・`Dots`）は省略ではなく決まった書き方として使う。高さの m はゲーム全体の基本単位なので付けない（`height`）
 - **省略しない**。幅・高さ・座標も省略しない（`W`・`H` ではなく `width`・`height`、`x`・`y` ではなく `left`・`top` や `horizontalOffset` のように、何を表すかが分かる名前にする）。引数も `s`・`m` ではなく `state`・`mission` と書く
 - 例外として、広く知られた次の略語だけは使ってよい：`dt`（経過時間）、`rng`（乱数）、`dpr`（devicePixelRatio）、`ctx`（Canvas の描画コンテキスト）、`id`、`ui`

@@ -2,7 +2,7 @@
 
 > **AI エージェント向け：** このタスク分解は superpowers:subagent-driven-development（推奨）または superpowers:executing-plans で、上から順に 1 タスクずつ実装する。各手順はチェックボックス（`- [ ]`）で進み具合を記録する。
 
-**Goal：** 上スワイプで植物を伸ばし、コインでアップグレードを買い、スプリンクラーで自動でも伸びる放置ゲームの MVP を、PC・スマホ両対応の静的 Web アプリとして公開する。
+**Goal：** 下スワイプで植物を伸ばし、コインでアップグレードを買い、スプリンクラーで自動でも伸びる放置ゲームの MVP を、PC・スマホ両対応の静的 Web アプリとして公開する。
 
 **Architecture：** クリーンアーキテクチャの 4 つの層に分ける（design.md 3 章、development.md 1 章）。ゲームのルールはエンティティ層（`src/domain`）、操作はユースケース層（`src/usecases`）に置き、ブラウザの API を使わない TypeScript にして Vitest でテストする。表示用の値・保存データ・スワイプ判定・場面の座標への変換はアダプター層（`src/adapters`）に置く。React・Canvas・Pointer Events・localStorage を直接使うコードはドライバー層（`src/drivers`）に閉じ込める。場面は縦約 320 ドットの作業用キャンバスにドット絵で描いて整数倍に拡大し、数値・ショップ・ミッションは React で上に重ねる。ビルドした静的ファイルを Cloudflare Workers で配信する。
 
@@ -919,32 +919,32 @@ describe("snapshot", () => {
 - Produces：
   - `interface PointerSample { leftPx: number; topPx: number; timeMs: number }`（画面の左端・上端からの距離と、時刻）
   - `interface SwipeThresholds { minDistancePx: number; maxDurationMs: number }`
-  - `function isUpSwipe(start: PointerSample, end: PointerSample, thresholds: SwipeThresholds = PRESENTATION_TUNING.swipe): boolean`
+  - `function isDownSwipe(start: PointerSample, end: PointerSample, thresholds: SwipeThresholds = PRESENTATION_TUNING.swipe): boolean`
   - `function bindSwipe(element: HTMLElement, onSwipe: () => void): () => void`（戻り値は解除関数）
 
-判定（design.md 6.1）：`upwardDistancePx = start.topPx − end.topPx`、`sidewaysDistancePx = end.leftPx − start.leftPx`。`upwardDistancePx ≥ minDistancePx` かつ `upwardDistancePx > |sidewaysDistancePx|` かつ `end.timeMs − start.timeMs ≤ maxDurationMs` のとき true。
+判定（design.md 6.1、ADR-0021）：`downwardDistancePx = end.topPx − start.topPx`、`sidewaysDistancePx = end.leftPx − start.leftPx`。`downwardDistancePx ≥ minDistancePx` かつ `downwardDistancePx > |sidewaysDistancePx|` かつ `end.timeMs − start.timeMs ≤ maxDurationMs` のとき true。
 
 - [ ] **失敗するテストを書く**
 
 ```ts
 // src/adapters/input/swipeDetector.test.ts
 const p = (left: number, top: number, time: number) => ({ leftPx: left, topPx: top, timeMs: time });
-describe("isUpSwipe", () => {
-  it("真上に 40px・100ms は成立", () => {
-    expect(isUpSwipe(p(0, 100, 0), p(0, 60, 100))).toBe(true);
+describe("isDownSwipe", () => {
+  it("真下に 40px・100ms は成立", () => {
+    expect(isDownSwipe(p(0, 60, 0), p(0, 100, 100))).toBe(true);
   });
   it("39px は不成立", () => {
-    expect(isUpSwipe(p(0, 100, 0), p(0, 61, 100))).toBe(false);
+    expect(isDownSwipe(p(0, 61, 0), p(0, 100, 100))).toBe(false);
   });
-  it("真横に近い（横と上の移動量が同じ）は不成立", () => {
-    expect(isUpSwipe(p(0, 100, 0), p(50, 50, 100))).toBe(false);
+  it("真横に近い（横と下の移動量が同じ）は不成立", () => {
+    expect(isDownSwipe(p(0, 50, 0), p(50, 100, 100))).toBe(false);
   });
-  it("下方向は不成立", () => {
-    expect(isUpSwipe(p(0, 0, 0), p(0, 100, 100))).toBe(false);
+  it("上方向は不成立", () => {
+    expect(isDownSwipe(p(0, 100, 0), p(0, 0, 100))).toBe(false);
   });
   it("700ms は成立、701ms は不成立", () => {
-    expect(isUpSwipe(p(0, 100, 0), p(0, 0, 700))).toBe(true);
-    expect(isUpSwipe(p(0, 100, 0), p(0, 0, 701))).toBe(false);
+    expect(isDownSwipe(p(0, 0, 0), p(0, 100, 700))).toBe(true);
+    expect(isDownSwipe(p(0, 0, 0), p(0, 100, 701))).toBe(false);
   });
 });
 ```
@@ -957,9 +957,9 @@ describe("isUpSwipe", () => {
 
 - [ ] **`styles.css` を書く**（design.md 6.3）：ゲーム用 Canvas に `touch-action: none`、`html, body` に `overscroll-behavior: none; overflow: hidden; margin: 0; height: 100%`、ゲーム全体に `user-select: none; -webkit-user-select: none; -webkit-touch-callout: none`
 
-- [ ] **実機で確認する**（このタスクでは仮の画面として、全画面の Canvas とスワイプ回数の表示だけを `App.tsx` に置く）：PC のマウスで上へ払うと回数が増える／横・下に払っても増えない／iPhone と Android で上スワイプしてもページがスクロール・ズーム・更新されない／2 本指で触っても 2 回数えない
+- [ ] **実機で確認する**（このタスクでは仮の画面として、全画面の Canvas とスワイプ回数の表示だけを `App.tsx` に置く）：PC のマウスで下へ払うと回数が増える／横・上に払っても増えない／iPhone と Android で下スワイプしてもページがスクロール・ズーム・更新されない／2 本指で触っても 2 回数えない
 
-- [ ] **コミットし、PR を出してマージする**（コミット例：`feat: 上スワイプの判定とスクロール防止を追加`）
+- [ ] **コミットし、PR を出してマージする**（コミット例：`feat: 下スワイプの判定とスクロール防止を追加`）
 
 ---
 
@@ -1374,7 +1374,7 @@ describe("ShopPanel", () => {
 
 - [ ] **テストが通ることを確認する**
 
-- [ ] **実機で確認する**：幅 360px のウィンドウでも高さ・コイン・毎秒成長量が読める／768px 以上で右側表示、未満で下から引き出し／畳むと場面が大きく映る／パネル上で上に払っても植物は伸びない／パネルをダブルタップしても拡大されない／先端の高さ表示がパネルに隠れない
+- [ ] **実機で確認する**：幅 360px のウィンドウでも高さ・コイン・毎秒成長量が読める／768px 以上で右側表示、未満で下から引き出し／畳むと場面が大きく映る／パネル上で下に払っても植物は伸びない／パネルをダブルタップしても拡大されない／先端の高さ表示がパネルに隠れない
 
 **PR の分け方（例）：** ① `StatusBar.tsx` とフォント ② `ShopPanel.tsx` とテスト ③ `PanelLayout.tsx`・`ui.css` と `App.tsx`・`useGameLoop.ts` へのつなぎ込み
 
@@ -1544,7 +1544,7 @@ describe("MissionPanel", () => {
 
 - [ ] **`docs/manual-checklist.md` に手動確認の項目を書き、本番の URL で確認する**：
   - PC（Chrome・Edge・Safari・Firefox）でドラッグで払って伸びる
-  - iPhone（Safari）・Android（Chrome）で上スワイプして伸び、ページが動かない
+  - iPhone（Safari）・Android（Chrome）で下スワイプして伸び、ページが動かない
   - 2 本指・画面端からのスワイプ・パネル上のスワイプで誤って数えない
   - 回転・ウィンドウサイズ変更・dpr 1.5 の画面でドットがにじまない
   - 1 時間以上開いたままにして、開発者ツールのメモリが増え続けていない
