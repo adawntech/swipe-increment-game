@@ -2,6 +2,8 @@
 import type { StageId } from "../domain/stages.ts";
 
 export const PRESENTATION_TUNING = {
+  /** 作業用キャンバスの縦のドット数の目安。拡大倍率はこれを基準に整数で決める（design.md 7.0） */
+  baseHeightDots: 320,
   /** 1m を何ドットで描くか。上のステージほど小さくして、伸びた距離を画面に収める */
   dotsPerMeter: { sky: 4, space: 0.04, stage3: 0.0004 } satisfies Record<StageId, number>,
   /** 境目の前後この割合の範囲で、背景を次のステージへ混ぜる */
