@@ -1,0 +1,30 @@
+/* ページが動かないようにする設定（design.md 6.3） */
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+#root {
+  height: 100%;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+/* T-input の仮の表示。表示の上からでもスワイプできるようにする */
+.swipe-count {
+  position: fixed;
+  top: 0;
+  left: 8px;
+  pointer-events: none;
+}
