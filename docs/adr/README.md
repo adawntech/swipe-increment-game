@@ -32,3 +32,4 @@
 | [ADR-0018](0018-merge-commit.md)                  | PR は merge commit でマージする                                              | 承認 |
 | [ADR-0019](0019-one-pull-request-per-request.md)  | AI エージェントは 1 回の依頼で PR を 1 つだけ出す                            | 承認 |
 | [ADR-0020](0020-no-agent-signature.md)            | コミットと PR に AI エージェントの署名を付けない                             | 承認 |
+| [ADR-0021](0021-down-swipe.md)                    | 植物を伸ばす操作を下スワイプにする（ADR-0001 の向きを置き換え）              | 承認 |

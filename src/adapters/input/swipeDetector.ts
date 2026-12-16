@@ -1,4 +1,4 @@
-// 押した点と離した点から、上スワイプかを判定する（design.md 6.1）
+// 押した点と離した点から、下スワイプかを判定する（design.md 6.1、ADR-0021）
 import { PRESENTATION_TUNING } from "../presentationTuning.ts";
 
 /** 画面の左端・上端からの距離（CSS ピクセル）と時刻 */
@@ -13,18 +13,18 @@ export interface SwipeThresholds {
   maxDurationMs: number;
 }
 
-/** 十分な距離を、真上から ±45° 以内の向きに、短い時間で払ったら true */
-export function isUpSwipe(
+/** 十分な距離を、真下から ±45° 以内の向きに、短い時間で払ったら true */
+export function isDownSwipe(
   start: PointerSample,
   end: PointerSample,
   thresholds: SwipeThresholds = PRESENTATION_TUNING.swipe,
 ): boolean {
-  const upwardDistancePx = start.topPx - end.topPx;
+  const downwardDistancePx = end.topPx - start.topPx;
   const sidewaysDistancePx = end.leftPx - start.leftPx;
   const durationMs = end.timeMs - start.timeMs;
   return (
-    upwardDistancePx >= thresholds.minDistancePx &&
-    upwardDistancePx > Math.abs(sidewaysDistancePx) &&
+    downwardDistancePx >= thresholds.minDistancePx &&
+    downwardDistancePx > Math.abs(sidewaysDistancePx) &&
     durationMs <= thresholds.maxDurationMs
   );
 }

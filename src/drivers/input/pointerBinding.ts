@@ -1,5 +1,5 @@
-// Pointer Events を受け取り、上スワイプなら onSwipe を呼ぶ（design.md 6.2）
-import { isUpSwipe, type PointerSample } from "../../adapters/input/swipeDetector.ts";
+// Pointer Events を受け取り、下スワイプなら onSwipe を呼ぶ（design.md 6.2）
+import { isDownSwipe, type PointerSample } from "../../adapters/input/swipeDetector.ts";
 
 const LEFT_BUTTON = 0;
 
@@ -25,7 +25,7 @@ export function bindSwipe(element: HTMLElement, onSwipe: () => void): () => void
     }
     const { start } = tracking;
     tracking = undefined;
-    if (isUpSwipe(start, toSample(event))) {
+    if (isDownSwipe(start, toSample(event))) {
       onSwipe();
     }
   };
