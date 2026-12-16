@@ -6,4 +6,6 @@ export const PRESENTATION_TUNING = {
   dotsPerMeter: { sky: 4, space: 0.04, stage3: 0.0004 } satisfies Record<StageId, number>,
   /** 境目の前後この割合の範囲で、背景を次のステージへ混ぜる */
   backgroundBlendRatio: 0.1,
+  /** 上スワイプとみなす最短の移動距離と、押してから離すまでの最長の時間（design.md 6.1） */
+  swipe: { minDistancePx: 40, maxDurationMs: 700 },
 } as const;
