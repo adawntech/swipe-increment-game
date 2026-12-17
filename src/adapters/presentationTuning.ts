@@ -10,4 +10,9 @@ export const PRESENTATION_TUNING = {
   backgroundBlendRatio: 0.1,
   /** 下スワイプとみなす最短の移動距離と、押してから離すまでの最長の時間（design.md 6.1） */
   swipe: { minDistancePx: 40, maxDurationMs: 700 },
+  /**
+   * 見た目の高さが実際の高さへ近づく速さ（1 秒あたり）と、一致させる差。
+   * 急成長の演出を出す秒数と、同時に出す最大の件数（design.md 7.2）
+   */
+  view: { followRatePerSec: 12, snapDistance: 0.01, critEffectDurationSec: 1, maxCritEffects: 10 },
 } as const;
