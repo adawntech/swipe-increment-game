@@ -15,4 +15,6 @@ export const PRESENTATION_TUNING = {
    * 急成長の演出を出す秒数と、同時に出す最大の件数（design.md 7.2）
    */
   view: { followRatePerSec: 12, snapDistance: 0.01, critEffectDurationSec: 1, maxCritEffects: 10 },
+  /** 根元の領域が画面の縦に占める割合と、先端を固定する位置（上からの割合）（design.md 7.2） */
+  camera: { rootRegionRatio: 0.25, tipFixedRatio: 1 / 3 },
 } as const;
