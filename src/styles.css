@@ -19,6 +19,7 @@ body {
   width: 100%;
   height: 100%;
   touch-action: none;
+  image-rendering: pixelated;
 }
 
 /* T-input の仮の表示。表示の上からでもスワイプできるようにする */
