@@ -17,4 +17,8 @@ export const PRESENTATION_TUNING = {
   view: { followRatePerSec: 12, snapDistance: 0.01, critEffectDurationSec: 1, maxCritEffects: 10 },
   /** 根元の領域が画面の縦に占める割合と、先端を固定する位置（上からの割合）（design.md 7.2） */
   camera: { rootRegionRatio: 0.25, tipFixedRatio: 1 / 3 },
+  /** 茎の蛇行の幅（中央から片側へ）と、1 周期の長さ（design.md 7.3） */
+  stem: { amplitudeDots: 8, wavelengthDots: 96 },
+  /** 葉と花を付ける間隔。花は葉と重ならないよう flowerOffsetDots だけずらす（design.md 7.3） */
+  plant: { leafSpacingDots: 16, flowerSpacingDots: 64, flowerOffsetDots: 8 },
 } as const;
