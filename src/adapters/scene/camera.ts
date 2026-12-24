@@ -1,5 +1,6 @@
 // どこを画面に映すか。根元は常に画面下部に映し、先端が上から 1/3 を超えたら先端を固定する（design.md 7.2）
 import { PRESENTATION_TUNING } from "../presentationTuning.ts";
+import { stemHorizontalOffsetDots } from "./plantShape.ts";
 
 /**
  * single：根元から先端までをそのまま描く。
@@ -31,5 +32,17 @@ export function computeCamera(tipWorldDots: number, canvasHeightDots: number): C
     rootRegionHeightDots,
     tipScreenTopDots: Math.round(fixedTipTopDots),
     tipWorldDots,
+  };
+}
+
+/** 先端の作業用キャンバス上の位置。先端の高さ表示を置く基準にする */
+export function tipDotPosition(
+  camera: Camera,
+  canvasWidthDots: number,
+): { leftDots: number; topDots: number } {
+  const stemCenterLeftDots = Math.floor(canvasWidthDots / 2);
+  return {
+    leftDots: stemCenterLeftDots + stemHorizontalOffsetDots(Math.floor(camera.tipWorldDots)),
+    topDots: camera.tipScreenTopDots,
   };
 }
