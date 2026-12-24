@@ -39,10 +39,16 @@ export type PaletteColor = (typeof PALETTE)[number];
 
 /** 用途ごとの色。パレットにない色は型でも弾く */
 export const COLORS = {
-  skyTop: "#0099db",
-  skyBottom: "#2ce8f5",
+  skyTop: "#124e89",
+  skyUpper: "#0099db",
+  skyLower: "#2ce8f5",
+  skyBottom: "#c0cbdc",
   spaceTop: "#181425",
-  spaceBottom: "#262b44",
+  spaceUpper: "#262b44",
+  spaceLower: "#3a4466",
+  spaceBottom: "#5a6988",
+  cloud: "#ffffff",
+  star: "#c0cbdc",
   stemLight: "#63c74d",
   stemDark: "#3e8948",
   water: "#124e89",
