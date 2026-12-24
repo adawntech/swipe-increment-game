@@ -51,7 +51,7 @@ export const COLORS = {
   star: "#c0cbdc",
   stemLight: "#63c74d",
   stemDark: "#3e8948",
-  water: "#124e89",
+  water: "#0099db",
   text: "#ffffff",
   textShadow: "#181425",
 } as const satisfies Record<string, PaletteColor>;
