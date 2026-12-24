@@ -21,6 +21,12 @@ export const PRESENTATION_TUNING = {
   stem: { amplitudeDots: 8, wavelengthDots: 96 },
   /** 葉と花を付ける間隔。花は葉と重ならないよう flowerOffsetDots だけずらす（design.md 7.3） */
   plant: { leafSpacingDots: 16, flowerSpacingDots: 64, flowerOffsetDots: 8 },
-  /** 宇宙の入口での星の数（design.md 7.4） */
-  background: { minStarCount: 12 },
+  /** 雲の数と流れる速さ、宇宙の入口での星の数。scrollRatio は植物に対して景色が流れる割合で、遠いものほど小さい */
+  background: {
+    cloudCount: 6,
+    cloudDriftDotsPerSec: 2,
+    cloudScrollRatio: 0.5,
+    minStarCount: 12,
+    starScrollRatio: 0.2,
+  },
 } as const;

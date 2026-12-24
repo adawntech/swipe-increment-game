@@ -43,6 +43,8 @@ export const COLORS = {
   skyBottom: "#2ce8f5",
   spaceTop: "#181425",
   spaceBottom: "#262b44",
+  cloud: "#ffffff",
+  star: "#c0cbdc",
   stemLight: "#63c74d",
   stemDark: "#3e8948",
   water: "#124e89",
