@@ -21,9 +21,9 @@ export interface BackgroundFrame {
 
 /** 上から順に並べる。stage3 は内容が決まるまでの仮の色 */
 const BAND_COLORS: Record<StageId, readonly PaletteColor[]> = {
-  sky: [COLORS.skyTop, COLORS.skyBottom],
-  space: [COLORS.spaceTop, COLORS.spaceBottom],
-  stage3: ["#3e2731", "#68386c"],
+  sky: [COLORS.skyTop, COLORS.skyUpper, COLORS.skyLower, COLORS.skyBottom],
+  space: [COLORS.spaceTop, COLORS.spaceUpper, COLORS.spaceLower, COLORS.spaceBottom],
+  stage3: ["#181425", "#3e2731", "#68386c", "#b55088"],
 };
 
 /** 雲の形。上の段ほど短くして丸く見せる */

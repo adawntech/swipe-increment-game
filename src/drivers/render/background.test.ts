@@ -35,6 +35,10 @@ describe("drawBackground", () => {
       for (const { color } of rects) expect(PALETTE).toContain(color);
     }
   });
+  it("どのステージも 4 色の帯で、段差を目立たせない", () => {
+    for (const height of [0, 10_000, 1e8])
+      expect(new Set(drawAt(height).bands.map((band) => band.color)).size).toBe(4);
+  });
   it("青空と宇宙の境目では、宇宙を半分の濃さで重ね、描き終えたら濃さを戻す", () => {
     const { ctx, bands } = drawAt(1_000);
     expect(bands[0]).toMatchObject({ color: COLORS.skyTop, alpha: 1 });
