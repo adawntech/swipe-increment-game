@@ -29,4 +29,6 @@ export const PRESENTATION_TUNING = {
     minStarCount: 12,
     starScrollRatio: 0.2,
   },
+  /** キャラを鉢より高く置く分、ジョウロの先の高さ、水が落ちる鉢の端からの距離と、落ちきる秒数（design.md 7.4） */
+  character: { raisedDots: 12, spoutTopDots: 2, landingInsetDots: 8, waterFallSec: 0.6 },
 } as const;
